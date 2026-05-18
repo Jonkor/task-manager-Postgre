@@ -5,7 +5,7 @@ export const getUserSchema = {
       properties: {
         id: {type: 'string', format: 'uuid'},
         // id: {type: 'integer'},
-        name: {type: 'string',},
+        name: {type: 'string'},
         email: {type: 'string', format: 'email'},
         age: {type: 'integer'},
         createdAt: {type: 'string', format: 'date-time'},
@@ -13,15 +13,15 @@ export const getUserSchema = {
       }
     }
   }
-}
+} as const;
 
 export const postUserSchema = {
   body: {
     type: 'object',
     properties: {
       id: {type: 'string', format: 'uuid'},
-      // id: {type: 'integer',},
-      name: {type: 'string',},
+      // id: {type: 'integer'},
+      name: {type: 'string'},
       email: {type: 'string', format: 'email'},
       age: {type: 'integer'},
       createdAt: {type: 'string', format: 'date-time'},
@@ -29,7 +29,7 @@ export const postUserSchema = {
     },
     required: ["name", "email", "age"]
   }
-}
+} as const;
 
 export const loginUserSchema = {
     body: {
@@ -40,7 +40,7 @@ export const loginUserSchema = {
         },
         required: ["email", "password"]
     }
-}
+} as const;
 
 export const getTaskSchema = {
   response: {
@@ -48,15 +48,15 @@ export const getTaskSchema = {
       type: 'array',
       properties: {
         id: {type: 'string', format: 'uuid'},
-        // id: {type: 'integer',},
-        description: {type: 'string',},
-        completed: {type: 'boolean',},
+        // id: {type: 'integer'},
+        description: {type: 'string'},
+        completed: {type: 'boolean'},
         createdAt: {type: 'string', format: 'date-time'},
         updatedAt: {type: 'string', format: 'date-time'}            
       }
     }
   }
-}
+} as const;
 
 export const postTaskSchema = {
   body: {
@@ -64,14 +64,14 @@ export const postTaskSchema = {
     properties: {
       id: {type: 'string', format: 'uuid'},
       // id: {type: 'integer'},        
-      description: {type: 'string',},
+      description: {type: 'string'},
       completed: {type: 'boolean', nullable: true, default: false},
       createdAt: {type: 'string', format: 'date-time'},
       updatedAt: {type: 'string', format: 'date-time'}           
     },
     required: ["description", "completed"]
   }
-}
+} as const;
 
 export const patchTaskSchema = {
   body: {
@@ -79,7 +79,7 @@ export const patchTaskSchema = {
     properties: {
       id: {type: 'string', format: 'uuid'},
       // id: {type: 'integer'},        
-      description: {type: 'string',},
+      description: {type: 'string'},
       completed: {type: 'boolean', nullable: true, default: false},
       createdAt: {type: 'string', format: 'date-time'},
       updatedAt: {type: 'string', format: 'date-time'}           
@@ -91,7 +91,7 @@ export const patchTaskSchema = {
       id: { type: 'string', format: 'uuid' }
     }
   }  
-}
+} as const;
 
 export const deleteTaskSchema = {
   params: {
@@ -100,4 +100,4 @@ export const deleteTaskSchema = {
         id: {type: 'string', format: 'uuid'}
     }
   }  
-}
+} as const;

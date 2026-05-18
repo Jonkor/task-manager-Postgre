@@ -1,5 +1,5 @@
-import { Sequelize, Model, DataTypes  } from 'sequelize';
-import { v4 as uuidv4 } from 'uuid';
+import { Sequelize, DataTypes } from 'sequelize';
+import type { Model, InferAttributes, InferCreationAttributes, CreationOptional } from 'sequelize';
 
 // const sequelize = new Sequelize('postgres://user:pass@example.com:5432/dbname')
 
@@ -15,14 +15,22 @@ const sequelize = new Sequelize('taskmanagerapi', 'postgres', 'basededatos', {
 //     console.error('Unable to connect to the database:', error);
 //   }
 
-
 sequelize.authenticate().then(() => {
    console.log('Connection has been established successfully.');
 }).catch((error) => {
    console.error('Unable to connect to the database: ', error);
 });
 
-const User = sequelize.define(
+interface UserModel extends Model<InferAttributes<UserModel>, InferCreationAttributes<UserModel>> {
+  id: CreationOptional<string>;
+  name: string;
+  email: string;
+  age: number;
+  password: string;
+  tokens?: object;
+}
+
+const User = sequelize.define<UserModel>(
    'user',
    {
      // Model attributes are defined here
@@ -49,7 +57,7 @@ const User = sequelize.define(
       type: DataTypes.INTEGER,
       allowNull: false,
       validate: {
-        isPositive(value){
+        isPositive(value: number){
           if(value < 0){
             throw new Error('Age must be a positive number');
           }    
@@ -60,15 +68,15 @@ const User = sequelize.define(
       type: DataTypes.TEXT,
       allowNull: false,
       validate: {
-        isGreaterThan(value){
+        isGreaterThan(value: string){
           if(value.length < 7){
             throw new Error('Password must be greater than 6 characters');
           }
         },
 
-        notPassword(value){
+        notPassword(value: string){
           if(value.toLowerCase().includes('password')){
-            throw new Error('Password cannont contain password');
+            throw new Error('Password cannot contain password');
           }
         }
       }
@@ -82,7 +90,14 @@ const User = sequelize.define(
    },
  );
 
- const Task = sequelize.define(
+interface TaskModel extends Model<InferAttributes<TaskModel>, InferCreationAttributes<TaskModel>> {
+  id: CreationOptional<string>;
+  description: string;
+  completed: CreationOptional<boolean>;
+  userId?: string;
+}
+
+ const Task = sequelize.define<TaskModel>(
   'task',
   {
     // Model attributes are defined here
@@ -90,7 +105,7 @@ const User = sequelize.define(
       type: DataTypes.UUID,
       // type: DataTypes.BIGINT,      
       // autoIncrement: true,
-      defaultValue: uuidv4(),
+      defaultValue: DataTypes.UUIDV4,
       primaryKey: true
      },
     description: {
@@ -124,4 +139,3 @@ Task.belongsTo(User);
   // Jane exists in the database now!
   console.log(user instanceof User); // true
 })();
- 
